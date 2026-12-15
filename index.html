@@ -20,6 +20,10 @@
     .section-list p { color: var(--muted); font-size: 1.05rem; line-height: 1.7; margin: 0; }
     .project-section { margin: 0; }
     .card-stack { display: flex; flex-direction: column; gap: 22px; }
+    .card-link { display: block; color: inherit; text-decoration: none; border-radius: 14px; }
+    .card-link:focus-visible { outline: 3px solid #8aa995; outline-offset: 4px; }
+    .card-link:hover .solution-card { transform: translateY(-3px); box-shadow: 0 12px 26px rgba(24, 48, 37, .2); }
+    .solution-card { transition: transform .18s ease, box-shadow .18s ease; }
     .solution-card { min-height: 230px; padding: 22px; border-radius: 14px; background: #244b3b; color: #f3f5ed; display: flex; flex-direction: column; box-shadow: 0 8px 22px rgba(24, 48, 37, .12); }
     .card-label { align-self: flex-start; color: #dce8dc; font-size: .9rem; font-weight: 600; }
     .card-center { flex: 1; display: flex; align-items: center; justify-content: center; gap: 14px; text-align: center; }
@@ -54,13 +58,15 @@
       </section>
     </section>
     <aside class="card-stack" aria-label="Project cards">
-      <article class="solution-card">
-        <div class="card-label">Card 1.</div>
-        <div class="card-center">
-          <h2>The Solution</h2>
-          <span class="card-arrow" aria-hidden="true">→</span>
-        </div>
-      </article>
+      <a class="card-link" href="solution.html" aria-label="Open The Solution page">
+        <article class="solution-card">
+          <div class="card-label">Card 1.</div>
+          <div class="card-center">
+            <h2>The Solution</h2>
+            <span class="card-arrow" aria-hidden="true">→</span>
+          </div>
+        </article>
+      </a>
       <article class="solution-card">
         <div class="card-label">Card 2</div>
         <div class="card-center">
