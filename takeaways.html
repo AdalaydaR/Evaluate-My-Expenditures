@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Takeaways | Evaluate My Expenditures</title>
+  <style>
+    :root { color-scheme: light; --ink:#20312b; --green:#315b49; --cream:#f7f6f0; --muted:#66756d; --line:#e5e6df; }
+    * { box-sizing:border-box; }
+    body { margin:0; min-height:100vh; display:flex; flex-direction:column; font-family:Arial,sans-serif; color:var(--ink); background:var(--cream); }
+    header { padding:24px 8%; display:flex; justify-content:space-between; align-items:center; gap:16px; border-bottom:1px solid var(--line); }
+    .brand { font-weight:700; letter-spacing:.02em; }
+    .page-label { color:var(--green); font-size:1.4rem; font-weight:700; letter-spacing:.02em; }
+    main { flex:1; width:min(900px,84%); margin:0 auto; padding:58px 0 70px; }
+    h1 { margin:0 0 14px; color:var(--green); font-size:clamp(2.2rem,5vw,3.2rem); }
+    p { color:var(--muted); font-size:1.08rem; line-height:1.7; max-width:700px; }
+    .back { display:inline-block; margin-bottom:30px; color:var(--green); font-weight:700; text-decoration:none; }
+    .back:hover { text-decoration:underline; }
+    footer { padding:22px 8%; text-align:center; color:var(--muted); border-top:1px solid var(--line); font-size:.9rem; }
+    @media(max-width:520px) { header { align-items:flex-start; flex-direction:column; } main { padding:40px 0 52px; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">Evaluate My Expenditures</div>
+    <div class="page-label">Takeaways</div>
+  </header>
+  <main>
+    <a class="back" href="index.html">← Back to Home</a>
+    <h1>Takeaways</h1>
+    <p>This page is where I’ll share the main lessons I learned from tracking my spending and saving for study abroad.</p>
+  </main>
+  <footer>© 2026 Evaluate My Expenditures · Adalayda Rios</footer>
+</body>
+</html>
