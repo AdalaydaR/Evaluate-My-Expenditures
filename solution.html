@@ -28,6 +28,7 @@
     .category-list,.entry-list { display:grid; gap:9px; margin-top:14px; }
     .category-row,.entry { display:flex; justify-content:space-between; align-items:center; gap:14px; border-bottom:1px solid var(--line); padding:10px 0; }
     .category-row:last-child,.entry:last-child { border-bottom:0; } .category-row span:last-child,.entry strong { font-weight:700; }
+    .category-details { min-width:0; } .category-details small { display:block; color:var(--muted); margin-top:4px; line-height:1.4; }
     .entry-main { min-width:0; } .entry-main small { display:block; color:var(--muted); margin-top:4px; }
     .savings-top { display:grid; grid-template-columns:1fr 1fr; gap:14px; align-items:end; }
     .progress-wrap { margin-top:22px; } .progress-label { display:flex; justify-content:space-between; gap:12px; font-size:.9rem; margin-bottom:8px; }
@@ -109,11 +110,11 @@
     function render(){
       const expenseTotal=data.expenses.reduce((s,x)=>s+x.amount,0);
       el("expense-total").textContent=money(expenseTotal); el("expense-count").textContent=data.expenses.length;
-      const groups={}; data.expenses.forEach(x=>groups[x.category]=(groups[x.category]||0)+x.amount);
+      const groups={}; data.expenses.forEach(x=>{ if(!groups[x.category]) groups[x.category]={total:0,dates:[]}; groups[x.category].total+=x.amount; if(x.date && !groups[x.category].dates.includes(x.date)) groups[x.category].dates.push(x.date); });
       const cats=el("category-totals"); cats.replaceChildren();
-      const sorted=Object.entries(groups).sort((a,b)=>b[1]-a[1]);
+      const sorted=Object.entries(groups).sort((a,b)=>b[1].total-a[1].total);
       if(!sorted.length){ const p=document.createElement("p"); p.className="empty"; p.textContent="Your category totals will appear here when you add expenses."; cats.append(p); }
-      sorted.forEach(([name,total])=>{ const row=document.createElement("div"); row.className="category-row"; const a=document.createElement("span"); a.textContent=name; const b=document.createElement("span"); b.textContent=money(total); row.append(a,b); cats.append(row); });
+      sorted.forEach(([name,group])=>{ const row=document.createElement("div"); row.className="category-row"; const details=document.createElement("div"); details.className="category-details"; const a=document.createElement("span"); a.textContent=name; const dates=document.createElement("small"); dates.textContent="Date"+(group.dates.length===1?"":"s")+": "+group.dates.join(", "); details.append(a,dates); const b=document.createElement("span"); b.textContent=money(group.total); row.append(details,b); cats.append(row); });
       const list=el("expense-list"); list.replaceChildren();
       if(!data.expenses.length){ const p=document.createElement("p"); p.className="empty"; p.textContent="No expenses added yet."; list.append(p); }
       data.expenses.forEach((x,i)=>makeEntry(list,x,"expense",i));
