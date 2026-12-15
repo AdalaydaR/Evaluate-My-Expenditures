@@ -16,6 +16,10 @@
     p { color:var(--muted); font-size:1.08rem; line-height:1.7; max-width:700px; }
     .back { display:inline-block; margin-bottom:30px; color:var(--green); font-weight:700; text-decoration:none; }
     .back:hover { text-decoration:underline; }
+    .takeaway-columns { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px; margin-top:34px; }
+    .takeaway-column { min-height:190px; padding:24px 20px; background:#244b3b; color:#f7f6f0; border-radius:14px; box-shadow:0 6px 18px #20312b12; }
+    .takeaway-column h2 { margin:0; color:#f7f6f0; font-size:1.25rem; line-height:1.35; }
+    @media(max-width:760px) { .takeaway-columns { grid-template-columns:1fr; } .takeaway-column { min-height:130px; } }
     footer { padding:22px 8%; text-align:center; color:var(--muted); border-top:1px solid var(--line); font-size:.9rem; }
     @media(max-width:520px) { header { align-items:flex-start; flex-direction:column; } main { padding:40px 0 52px; } }
   </style>
@@ -29,6 +33,11 @@
     <a class="back" href="index.html">← Back to Home</a>
     <h1>Takeaways</h1>
     <p>This page is where I’ll share the main lessons I learned from tracking my spending and saving for study abroad.</p>
+    <section class="takeaway-columns" aria-label="Project takeaways">
+      <article class="takeaway-column"><h2>What Did This Make You Think?</h2></article>
+      <article class="takeaway-column"><h2>The Biggest Lesson</h2></article>
+      <article class="takeaway-column"><h2>The Hardest Part</h2></article>
+    </section>
   </main>
   <footer>© 2026 Evaluate My Expenditures · Adalayda Rios</footer>
 </body>
