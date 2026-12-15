@@ -15,8 +15,10 @@
     .owner-name { color: var(--green); font-size: 1.4rem; font-weight: 700; letter-spacing: .02em; }
     .project-label { color: var(--green); font-size: .95rem; font-weight: 600; }
     main { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; padding: 64px 8%; text-align: left; align-items: start; }
-    .section-list { display: flex; flex-direction: column; gap: 34px; }
-    .section-list h2 { color: var(--green); font-size: clamp(1.5rem, 3vw, 2rem); margin: 0; }
+    .section-list { display: flex; flex-direction: column; gap: 30px; max-width: 680px; }
+    .section-list h2 { color: var(--green); font-size: clamp(1.5rem, 3vw, 2rem); margin: 0 0 10px; }
+    .section-list p { color: var(--muted); font-size: 1.05rem; line-height: 1.7; margin: 0; }
+    .project-section { margin: 0; }
     .link-space { min-height: 300px; }
     footer { padding: 22px 8%; text-align: center; color: var(--muted); border-top: 1px solid #e5e6df; font-size: .9rem; }
     @media (max-width: 640px) { header { align-items: flex-start; gap: 12px; flex-direction: column; } .header-right { align-items: flex-start; } main { grid-template-columns: 1fr; gap: 24px; padding: 42px 8%; } .link-space { min-height: 120px; } }
@@ -32,9 +34,18 @@
   </header>
   <main id="home">
     <section class="section-list" aria-label="Project sections">
-      <h2>The Problem</h2>
-      <h2>How I found it</h2>
-      <h2>What fixed looks like</h2>
+      <section class="project-section">
+        <h2>The Problem</h2>
+        <p>I want to start saving more money for study abroad but I am having trouble analyzing how much money I am spending versus how much I need to save.</p>
+      </section>
+      <section class="project-section">
+        <h2>How I Found It</h2>
+        <p>I noticed this once I discovered that I am going to study abroad in Fall 2027 and I realized that I need to save a lot of money because I know I am going to be spending a lot of money and not working for my time abroad.</p>
+      </section>
+      <section class="project-section">
+        <h2>What fixed looks like</h2>
+        <p>I knew my solution could work because I am a visual person and if I can track each expenditure and see how much I am spending per month on different things it would help me know what areas I need to cut spending.</p>
+      </section>
     </section>
     <aside class="link-space" aria-label="Space for website links"></aside>
   </main>
