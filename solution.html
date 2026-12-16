@@ -70,7 +70,11 @@
       <div class="savings-top">
         <div><label for="savings-goal">My study abroad savings goal ($)</label><input id="savings-goal" type="number" min="0" step="0.01" placeholder="Enter your goal"></div>
         <form id="savings-form">
-          <label for="savings-amount">Add savings ($)</label>
+          <label for="savings-category">What are you saving for?</label>
+          <select id="savings-category">
+            <option>Food</option><option>Travel</option><option>Souvenirs</option><option>Activities</option><option>Shopping</option><option>Other</option>
+          </select>
+          <label for="savings-amount" style="margin-top:12px">Add savings ($)</label>
           <div style="display:flex;gap:9px"><input id="savings-amount" type="number" min="0.01" step="0.01" placeholder="0.00" required><button type="submit">Add</button></div>
         </form>
       </div>
@@ -82,6 +86,8 @@
         <div class="progress-label"><strong>Progress toward my goal</strong><span id="progress-percent">0%</span></div>
         <progress id="savings-progress" max="100" value="0">0%</progress>
       </div>
+      <h3 style="margin-top:24px">Savings by area</h3>
+      <div id="savings-category-totals" class="category-list"><p class="empty">Your savings by area will appear here when you add deposits.</p></div>
       <h3 style="margin-top:24px">Savings deposits</h3>
       <div id="savings-list" class="entry-list"><p class="empty">No savings deposits added yet.</p></div>
     </section>
@@ -98,7 +104,7 @@
       const row=document.createElement("div"); row.className="entry";
       const main=document.createElement("div"); main.className="entry-main";
       const title=document.createElement("strong"); title.textContent=item.name || "Savings deposit";
-      const detail=document.createElement("small"); detail.textContent=type==="expense" ? item.category+" · "+item.date : item.date;
+      const detail=document.createElement("small"); detail.textContent=type==="expense" ? item.category+" · "+item.date : (item.category || "General savings")+" · "+item.date;
       main.append(title,detail);
       const right=document.createElement("div"); right.style.display="flex"; right.style.alignItems="center"; right.style.gap="8px";
       const amount=document.createElement("strong"); amount.textContent=money(item.amount);
@@ -121,12 +127,17 @@
       el("saved-total").textContent=money(saved); el("remaining-total").textContent=goal>0?money(remaining):"Set a goal";
       el("progress-percent").textContent=goal>0?Math.round(pct)+"%":"Set a goal";
       el("savings-progress").value=pct; el("savings-goal").value=goal||"";
+      const savingsGroups={}; data.savings.forEach(x=>{ const category=x.category||"General savings"; savingsGroups[category]=(savingsGroups[category]||0)+x.amount; });
+      const savingsCats=el("savings-category-totals"); savingsCats.replaceChildren();
+      const savingsSorted=Object.entries(savingsGroups).sort((a,b)=>b[1]-a[1]);
+      if(!savingsSorted.length){ const p=document.createElement("p"); p.className="empty"; p.textContent="Your savings by area will appear here when you add deposits."; savingsCats.append(p); }
+      savingsSorted.forEach(([name,total])=>{ const row=document.createElement("div"); row.className="category-row"; const a=document.createElement("span"); a.textContent=name; const b=document.createElement("span"); b.textContent=money(total); row.append(a,b); savingsCats.append(row); });
       const sl=el("savings-list"); sl.replaceChildren();
       if(!data.savings.length){ const p=document.createElement("p"); p.className="empty"; p.textContent="No savings deposits added yet."; sl.append(p); }
       data.savings.forEach((x,i)=>makeEntry(sl,x,"savings",i));
     }
     el("expense-form").addEventListener("submit",e=>{ e.preventDefault(); const name=el("expense-name").value.trim(), amount=Number(el("expense-amount").value); if(!name||!Number.isFinite(amount)||amount<=0)return; data.expenses.unshift({name,category:el("expense-category").value,amount,date:new Date().toLocaleDateString()}); persist(); el("expense-form").reset(); render(); });
-    el("savings-form").addEventListener("submit",e=>{ e.preventDefault(); const amount=Number(el("savings-amount").value); if(!Number.isFinite(amount)||amount<=0)return; data.savings.unshift({amount,date:new Date().toLocaleDateString()}); persist(); el("savings-form").reset(); render(); });
+    el("savings-form").addEventListener("submit",e=>{ e.preventDefault(); const amount=Number(el("savings-amount").value); if(!Number.isFinite(amount)||amount<=0)return; data.savings.unshift({category:el("savings-category").value,amount,date:new Date().toLocaleDateString()}); persist(); el("savings-form").reset(); render(); });
     el("savings-goal").addEventListener("change",e=>{ const value=Number(e.target.value); data.goal=Number.isFinite(value)&&value>0?value:0; persist(); render(); });
     render();
   </script>
